@@ -7,8 +7,6 @@ import {
   CartesianGrid,
   Cell,
   Legend,
-  Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -186,21 +184,6 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max)
 }
 
-function drawRoundedRect(ctx, x, y, width, height, radius) {
-  const r = Math.min(radius, width / 2, height / 2)
-  ctx.beginPath()
-  ctx.moveTo(x + r, y)
-  ctx.lineTo(x + width - r, y)
-  ctx.quadraticCurveTo(x + width, y, x + width, y + r)
-  ctx.lineTo(x + width, y + height - r)
-  ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height)
-  ctx.lineTo(x + r, y + height)
-  ctx.quadraticCurveTo(x, y + height, x, y + height - r)
-  ctx.lineTo(x, y + r)
-  ctx.quadraticCurveTo(x, y, x + r, y)
-  ctx.closePath()
-}
-
 function ChartFrame({ xLabel, children }) {
   return (
     <div className="relative rounded-2xl border border-rose-500/15 bg-[#090408]/70 px-4 pb-2 pt-3">
@@ -363,26 +346,6 @@ function AllocationTooltip({ active, payload }) {
     <div className="rounded-xl border border-slate-700 bg-slate-950/95 px-3 py-2 text-sm text-slate-100 shadow-lg">
       <div className="font-semibold text-cyan-200">{item.ticker}</div>
       <div className="text-slate-300">Weight: {Number(item.weight).toFixed(2)}%</div>
-    </div>
-  )
-}
-
-function TranslucentTooltip({ active, payload, label }) {
-  if (!active || !payload?.length) {
-    return null
-  }
-
-  return (
-    <div className="rounded-xl border border-slate-700/60 bg-slate-950/80 backdrop-blur-sm px-3 py-2 text-sm text-slate-100 shadow-lg">
-      {label && <div className="font-semibold text-cyan-200 mb-1">{label}</div>}
-      {payload.map((entry, index) => (
-        <div key={index} className="text-slate-300">
-          <span style={{ color: entry.color || '#94a3b8' }} className="font-medium">
-            {entry.name}:
-          </span>{' '}
-          {entry.value}
-        </div>
-      ))}
     </div>
   )
 }
@@ -1066,7 +1029,6 @@ function App() {
                     </td>
                     {assets.map((asset) => {
                       const value = row[asset.ticker]
-                      const colorStrength = Math.round((value + 1) * 50)
                       return (
                         <td
                           key={`${row.ticker}-${asset.ticker}`}
