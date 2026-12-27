@@ -138,7 +138,11 @@ Project/
 │
 ├── src/
 │   ├── main.jsx                # React root mount
-│   ├── App.jsx                 # Full single-page app (all sections + logic)
+│   ├── App.jsx                 # The page and its state
+│   ├── portfolioData.js        # Assets, risk profiles and correlations
+│   ├── frontier.js, allocation.js   # Frontier and allocation maths
+│   ├── EfficientFrontier.jsx   # The efficient frontier section
+│   ├── chartParts.jsx, allocationParts.jsx   # Shared chart pieces
 │   ├── App.css                 # Component-level styles
 │   └── index.css               # Global styles + Tailwind directives
 │
