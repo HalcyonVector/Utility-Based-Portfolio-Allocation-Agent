@@ -71,7 +71,7 @@ export const profiles = {
 
 export const steps = [
   'Estimate expected returns and covariance from market history.',
-  'Define investor utility function U = E(R) - λ * σ².',
+  'Define investor utility function U = E(R) - λ/2 * σ².',
   'Apply constraints: sum(weights) = 1 and no short-selling.',
   'Run optimizer for each risk aversion profile.',
   'Compare allocation, risk-return tradeoff, and utility outcomes.',

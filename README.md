@@ -156,26 +156,28 @@ Project/
 
 ## Hardcoded Data & Methodology
 
-All data in the dashboard is derived from the research paper and hardcoded for the demo, no live API calls are made.
+The figures come from `IAI_Ipynb.ipynb`, which works them out from daily closing prices for January 2020 to December 2024. They are hardcoded for the demo, so no live API calls are made.
 
 ### Assets
 
 | Ticker | Sector | Expected Return | Risk (σ) |
 |--------|--------|-----------------|----------|
-| AAPL | Technology | 12.8% | 17.4% |
-| MSFT | Technology | 11.9% | 15.1% |
-| JNJ | Healthcare | 8.2% | 8.4% |
-| JPM | Financials | 10.2% | 14.3% |
-| XOM | Energy | 9.1% | 12.2% |
-| AMZN | Consumer Discretionary | 14.5% | 21.5% |
+| AAPL | Technology | 29.79% | 31.68% |
+| MSFT | Technology | 24.89% | 30.50% |
+| JNJ | Healthcare | 4.52% | 19.66% |
+| JPM | Financials | 18.79% | 32.53% |
+| XOM | Energy | 19.13% | 34.38% |
+| AMZN | Consumer Discretionary | 23.27% | 35.96% |
 
 ### Investor Profiles (Utility Function: U = E(R) − λ/2 · σ²)
 
 | Profile | λ | Expected Return | Risk | Utility Score |
 |---------|---|-----------------|------|---------------|
-| Aggressive | 0.5 | 13.9% | 17.2% | 12.42 |
-| Balanced | 2.0 | 11.2% | 12.9% | 9.54 |
-| Conservative | 5.0 | 8.7% | 9.1% | 6.63 |
+| Aggressive | 0.5 | 25.88% | 26.53% | 0.2412 |
+| Balanced | 2.0 | 25.73% | 25.96% | 0.1899 |
+| Conservative | 5.0 | 23.79% | 24.12% | 0.0924 |
+
+Return and risk are annual, and risk is the standard deviation (σ). The utility score uses decimals: for Balanced, 0.2573 − 2/2 × 0.2596² = 0.1899. These are the monthly rebalancing figures.
 
 ### Monte Carlo Simulation
 - **5,000 portfolio combinations** sampled across the feasible allocation space
