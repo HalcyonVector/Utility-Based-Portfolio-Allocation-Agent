@@ -23,7 +23,13 @@ const assets = [
   { ticker: 'JNJ', sector: 'Healthcare', expectedReturn: 4.52, risk: 19.66, color: '#f59e0b' },
   { ticker: 'JPM', sector: 'Financials', expectedReturn: 18.79, risk: 32.53, color: '#22c55e' },
   { ticker: 'XOM', sector: 'Energy', expectedReturn: 19.13, risk: 34.38, color: '#ef4444' },
-  { ticker: 'AMZN', sector: 'Consumer Discretionary', expectedReturn: 23.27, risk: 35.96, color: '#e879f9' },
+  {
+    ticker: 'AMZN',
+    sector: 'Consumer Discretionary',
+    expectedReturn: 23.27,
+    risk: 35.96,
+    color: '#e879f9',
+  },
 ]
 
 const sectorStyles = {
@@ -198,9 +204,7 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 function ChartFrame({ xLabel, children }) {
   return (
     <div className="relative rounded-2xl border border-rose-500/15 bg-[#090408]/70 px-4 pb-2 pt-3">
-      <div className="relative h-[320px]">
-        {children}
-      </div>
+      <div className="relative h-[320px]">{children}</div>
       <div
         className="mt-0.5 text-center"
         style={{
@@ -219,9 +223,7 @@ function ChartFrame({ xLabel, children }) {
 function SectionHeading({ title, subtitle, accentClass = 'border-rose-400' }) {
   return (
     <div className={`mb-5 border-l-4 ${accentClass} pl-4`}>
-      <h2 className="text-3xl font-semibold tracking-tight text-rose-50 sm:text-4xl">
-        {title}
-      </h2>
+      <h2 className="text-3xl font-semibold tracking-tight text-rose-50 sm:text-4xl">{title}</h2>
       {subtitle ? <p className="mt-2 text-sm text-slate-300">{subtitle}</p> : null}
       <div className="mt-3 h-px w-full bg-gradient-to-r from-rose-400/70 via-rose-400/20 to-transparent" />
     </div>
@@ -269,14 +271,20 @@ function MiniBars({ expectedReturn, risk, color }) {
         <div className="flex items-center gap-2">
           <span className="w-10 text-[11px] text-slate-400">Ret</span>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800/80">
-            <div className="h-full rounded-full" style={{ width: `${returnWidth}%`, backgroundColor: color }} />
+            <div
+              className="h-full rounded-full"
+              style={{ width: `${returnWidth}%`, backgroundColor: color }}
+            />
           </div>
           <span className="w-12 text-right text-[11px] text-slate-200">{expectedReturn}%</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-10 text-[11px] text-slate-400">Rsk</span>
           <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800/80">
-            <div className="h-full rounded-full bg-gradient-to-r from-orange-400 to-red-500" style={{ width: `${riskWidth}%` }} />
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-orange-400 to-red-500"
+              style={{ width: `${riskWidth}%` }}
+            />
           </div>
           <span className="w-12 text-right text-[11px] text-slate-200">{risk}%</span>
         </div>
@@ -291,17 +299,18 @@ function getCorrelationCellStyle(value) {
   const end = { r: 220, g: 38, b: 38 }
   const normalized = clamp((value - 0.25) / 0.75, 0, 1)
 
-  const mix = normalized < 0.5
-    ? {
-        r: Math.round(start.r + (mid.r - start.r) * (normalized / 0.5)),
-        g: Math.round(start.g + (mid.g - start.g) * (normalized / 0.5)),
-        b: Math.round(start.b + (mid.b - start.b) * (normalized / 0.5)),
-      }
-    : {
-        r: Math.round(mid.r + (end.r - mid.r) * ((normalized - 0.5) / 0.5)),
-        g: Math.round(mid.g + (end.g - mid.g) * ((normalized - 0.5) / 0.5)),
-        b: Math.round(mid.b + (end.b - mid.b) * ((normalized - 0.5) / 0.5)),
-      }
+  const mix =
+    normalized < 0.5
+      ? {
+          r: Math.round(start.r + (mid.r - start.r) * (normalized / 0.5)),
+          g: Math.round(start.g + (mid.g - start.g) * (normalized / 0.5)),
+          b: Math.round(start.b + (mid.b - start.b) * (normalized / 0.5)),
+        }
+      : {
+          r: Math.round(mid.r + (end.r - mid.r) * ((normalized - 0.5) / 0.5)),
+          g: Math.round(mid.g + (end.g - mid.g) * ((normalized - 0.5) / 0.5)),
+          b: Math.round(mid.b + (end.b - mid.b) * ((normalized - 0.5) / 0.5)),
+        }
 
   const luminance = (0.2126 * mix.r + 0.7152 * mix.g + 0.0722 * mix.b) / 255
 
@@ -369,16 +378,14 @@ function TranslucentTooltip({ active, payload, label }) {
       {payload.map((entry, index) => (
         <div key={index} className="text-slate-300">
           <span style={{ color: entry.color || '#94a3b8' }} className="font-medium">
-            {entry.name}: 
-          </span>
-          {' '}{entry.value}
+            {entry.name}:
+          </span>{' '}
+          {entry.value}
         </div>
       ))}
     </div>
   )
 }
-
-
 
 function CenteredYAxisLabel({ viewBox, value }) {
   if (!viewBox) {
@@ -455,9 +462,7 @@ function computeMonteCarloHistogram(profile) {
   const simulatedReturns = []
 
   for (let i = 1; i <= 5000; i += 1) {
-    const sample =
-      profile.return +
-      pseudoNormal(i + profile.lambda * 13) * (profile.risk * 0.75)
+    const sample = profile.return + pseudoNormal(i + profile.lambda * 13) * (profile.risk * 0.75)
     simulatedReturns.push(sample)
   }
 
@@ -625,7 +630,6 @@ const CanvasFrontierPlot = memo(function CanvasFrontierPlot({ optimalPoints }) {
       ctx.textBaseline = 'middle'
       ctx.fillText('Expected Return', 0, 0)
       ctx.restore()
-
     }
 
     draw()
@@ -658,10 +662,7 @@ const EfficientFrontierSection = memo(function EfficientFrontierSection({
       <div className="mt-3 flex flex-wrap gap-3 text-xs text-slate-300">
         {Object.values(adjustedProfiles).map((profile) => (
           <div key={profile.name} className="flex items-center gap-2 text-slate-300">
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: profile.color }}
-            />
+            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: profile.color }} />
             <span>
               {profile.name} optimal (λ={profile.lambda})
             </span>
@@ -672,7 +673,8 @@ const EfficientFrontierSection = memo(function EfficientFrontierSection({
         <CanvasFrontierPlot optimalPoints={optimalPoints} />
       </ChartFrame>
       <p className="mt-3 text-xs text-slate-400">
-        Note: The colored markers are utility-optimal portfolios for the three investor profiles and are plotted on the frontier envelope.
+        Note: The colored markers are utility-optimal portfolios for the three investor profiles and
+        are plotted on the frontier envelope.
       </p>
     </section>
   )
@@ -705,16 +707,15 @@ function App() {
     () =>
       Object.entries(adjustedProfiles).map(([, profile]) => {
         const variance = Number(
-          (
-            profile.frontierVariance *
-            Math.pow(rebalanceModes[safeMode].riskFactor, 2)
-          ).toFixed(4),
+          (profile.frontierVariance * Math.pow(rebalanceModes[safeMode].riskFactor, 2)).toFixed(4),
         )
 
         return {
           name: profile.name,
           variance,
-          return: Number((profile.frontierReturn * rebalanceModes[safeMode].returnFactor).toFixed(4)),
+          return: Number(
+            (profile.frontierReturn * rebalanceModes[safeMode].returnFactor).toFixed(4),
+          ),
           color: profile.color,
         }
       }),
@@ -731,9 +732,7 @@ function App() {
   const monteCarloHistogram = useMemo(() => {
     const cacheKey = `${safeMode}-${activeProfile}`
     if (!monteCarloCacheRef.current[cacheKey]) {
-      monteCarloCacheRef.current[cacheKey] = computeMonteCarloHistogram(
-        selectedProfile,
-      )
+      monteCarloCacheRef.current[cacheKey] = computeMonteCarloHistogram(selectedProfile)
     }
     return monteCarloCacheRef.current[cacheKey]
   }, [activeProfile, safeMode, selectedProfile])
@@ -793,8 +792,8 @@ function App() {
                 Utility-Based Portfolio Allocation Agent
               </h1>
               <p className="mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
-                An explainable allocation engine that chooses stock weights by
-                maximizing expected utility across investor risk profiles.
+                An explainable allocation engine that chooses stock weights by maximizing expected
+                utility across investor risk profiles.
               </p>
             </div>
             <div className="relative flex flex-wrap gap-2">
@@ -817,17 +816,17 @@ function App() {
           <div className="relative mt-8">
             <div className="pointer-events-none absolute left-4 right-4 top-1/2 hidden h-px bg-gradient-to-r from-transparent via-rose-300/35 to-transparent md:block" />
             <div className="grid gap-4 md:grid-cols-5">
-            {steps.map((step, index) => (
-              <article
-                key={step}
-                className="relative rounded-2xl border border-rose-500/10 bg-[#0d0608]/80 p-4 shadow-[0_0_0_1px_rgba(244,63,94,0.04)]"
-              >
-                <p className="text-xs font-semibold tracking-wider text-cyan-300">
-                  STEP {index + 1}
-                </p>
-                <p className="mt-2 text-sm text-slate-200">{step}</p>
-              </article>
-            ))}
+              {steps.map((step, index) => (
+                <article
+                  key={step}
+                  className="relative rounded-2xl border border-rose-500/10 bg-[#0d0608]/80 p-4 shadow-[0_0_0_1px_rgba(244,63,94,0.04)]"
+                >
+                  <p className="text-xs font-semibold tracking-wider text-cyan-300">
+                    STEP {index + 1}
+                  </p>
+                  <p className="mt-2 text-sm text-slate-200">{step}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -846,15 +845,28 @@ function App() {
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-rose-50">{asset.ticker}</h3>
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{asset.sector}</p>
+                    <h3 className="text-lg font-semibold tracking-tight text-rose-50">
+                      {asset.ticker}
+                    </h3>
+                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
+                      {asset.sector}
+                    </p>
                   </div>
-                  <span className="h-3.5 w-3.5 rounded-full ring-4 ring-white/5" style={{ backgroundColor: asset.color }} />
+                  <span
+                    className="h-3.5 w-3.5 rounded-full ring-4 ring-white/5"
+                    style={{ backgroundColor: asset.color }}
+                  />
                 </div>
-                <div className={`mt-4 inline-flex rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] ${sectorStyles[asset.sector]?.badge ?? 'border-slate-500/20 bg-slate-500/10 text-slate-100'}`}>
+                <div
+                  className={`mt-4 inline-flex rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] ${sectorStyles[asset.sector]?.badge ?? 'border-slate-500/20 bg-slate-500/10 text-slate-100'}`}
+                >
                   {asset.sector}
                 </div>
-                <MiniBars expectedReturn={asset.expectedReturn} risk={asset.risk} color={asset.color} />
+                <MiniBars
+                  expectedReturn={asset.expectedReturn}
+                  risk={asset.risk}
+                  color={asset.color}
+                />
                 <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                   <div className="rounded-xl bg-white/5 p-3">
                     <p className="text-slate-400">Expected Return</p>
@@ -864,9 +876,7 @@ function App() {
                   </div>
                   <div className="rounded-xl bg-white/5 p-3">
                     <p className="text-slate-400">Risk</p>
-                    <p className="mt-1 text-base font-semibold text-amber-300">
-                      {asset.risk}%
-                    </p>
+                    <p className="mt-1 text-base font-semibold text-amber-300">{asset.risk}%</p>
                   </div>
                 </div>
               </article>
@@ -901,7 +911,8 @@ function App() {
           <div className="mt-5 rounded-2xl border border-rose-500/10 bg-[#0d0608]/85 p-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="text-sm text-slate-300">
-                Rebalancing Frequency: <span className="font-semibold text-cyan-200">{activeRebalance.label}</span>
+                Rebalancing Frequency:{' '}
+                <span className="font-semibold text-cyan-200">{activeRebalance.label}</span>
               </p>
               <p className="text-xs text-slate-400">
                 Less frequent rebalancing increases drift and volatility.
@@ -914,9 +925,7 @@ function App() {
               step="1"
               value={safeMode}
               onChange={(event) =>
-                setRebalanceMode(
-                  Math.round(clamp(Number(event.target.value), 1, 3)),
-                )
+                setRebalanceMode(Math.round(clamp(Number(event.target.value), 1, 3)))
               }
               className="mt-3 w-full accent-cyan-300"
             />
@@ -951,7 +960,10 @@ function App() {
                         <Cell key={entry.ticker} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip content={<AllocationTooltip />} wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }} />
+                    <Tooltip
+                      content={<AllocationTooltip />}
+                      wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }}
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
@@ -963,7 +975,10 @@ function App() {
               </h3>
               <ChartFrame xLabel="Asset">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={allocationData} margin={{ top: 10, right: 20, left: 26, bottom: 12 }}>
+                  <BarChart
+                    data={allocationData}
+                    margin={{ top: 10, right: 20, left: 26, bottom: 12 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="ticker" stroke="#94a3b8" tick={AXIS_TICK_STYLE} />
                     <YAxis
@@ -975,12 +990,35 @@ function App() {
                       width={64}
                       label={<CenteredYAxisLabel value="Allocation Weight (%)" />}
                     />
-                    <Tooltip wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }} cursor={{ fill: 'rgba(255,255,255,0.05)', stroke: 'rgba(255,255,255,0.08)', strokeWidth: 1, radius: 4 }} contentStyle={{ backgroundColor: 'rgba(8, 10, 20, 0.92)', border: '1px solid rgba(148,163,184,0.3)', borderRadius: '10px', padding: '8px 14px', color: '#f1f5f9', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }} itemStyle={{ color: '#cbd5e1' }} labelStyle={{ color: '#94a3b8', fontWeight: 600 }} />
+                    <Tooltip
+                      wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }}
+                      cursor={{
+                        fill: 'rgba(255,255,255,0.05)',
+                        stroke: 'rgba(255,255,255,0.08)',
+                        strokeWidth: 1,
+                        radius: 4,
+                      }}
+                      contentStyle={{
+                        backgroundColor: 'rgba(8, 10, 20, 0.92)',
+                        border: '1px solid rgba(148,163,184,0.3)',
+                        borderRadius: '10px',
+                        padding: '8px 14px',
+                        color: '#f1f5f9',
+                        boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+                      }}
+                      itemStyle={{ color: '#cbd5e1' }}
+                      labelStyle={{ color: '#94a3b8', fontWeight: 600 }}
+                    />
                     <Bar
                       dataKey="weight"
                       radius={[8, 8, 0, 0]}
                       isAnimationActive={false}
-                      activeBar={{ fillOpacity: 1, filter: 'brightness(1.25)', stroke: 'rgba(255,255,255,0.25)', strokeWidth: 1.5 }}
+                      activeBar={{
+                        fillOpacity: 1,
+                        filter: 'brightness(1.25)',
+                        stroke: 'rgba(255,255,255,0.25)',
+                        strokeWidth: 1.5,
+                      }}
                     >
                       {allocationData.map((entry) => (
                         <Cell key={entry.ticker} fill={entry.color} />
@@ -1005,7 +1043,8 @@ function App() {
             accentClass="border-rose-400"
           />
           <p className="mt-2 text-sm text-slate-400">
-            Hardcoded pairwise correlation matrix for the six selected equities (X axis: column ticker, Y axis: row ticker).
+            Hardcoded pairwise correlation matrix for the six selected equities (X axis: column
+            ticker, Y axis: row ticker).
           </p>
           <div className="mt-6 overflow-x-auto">
             <table className="min-w-full border-separate border-spacing-2 text-center text-xs sm:text-sm">
@@ -1056,10 +1095,7 @@ function App() {
           </p>
           <ChartFrame xLabel="Month">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                data={growthData}
-                margin={{ top: 10, right: 20, left: 26, bottom: 12 }}
-              >
+              <AreaChart data={growthData} margin={{ top: 10, right: 20, left: 26, bottom: 12 }}>
                 <CartesianGrid stroke="#1e293b" strokeDasharray="4 4" />
                 <XAxis dataKey="month" stroke="#94a3b8" tick={AXIS_TICK_STYLE} />
                 <YAxis
@@ -1068,7 +1104,18 @@ function App() {
                   width={64}
                   label={<CenteredYAxisLabel value="Portfolio Value (Base = 100)" />}
                 />
-                <Tooltip wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }} cursor={{ fill: 'rgba(255, 255, 255, 0.1)' }} contentStyle={{ backgroundColor: 'rgba(15, 23, 42, 0.95)', border: '1px solid rgba(100, 116, 139, 0.5)', borderRadius: '8px', padding: '8px 12px', color: '#e2e8f0', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)' }} />
+                <Tooltip
+                  wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }}
+                  cursor={{ fill: 'rgba(255, 255, 255, 0.1)' }}
+                  contentStyle={{
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    border: '1px solid rgba(100, 116, 139, 0.5)',
+                    borderRadius: '8px',
+                    padding: '8px 12px',
+                    color: '#e2e8f0',
+                    boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
+                  }}
+                />
                 <Legend verticalAlign="top" height={30} />
                 {Object.values(adjustedProfiles).map((profile) => (
                   <Area
@@ -1111,8 +1158,35 @@ function App() {
                   width={64}
                   label={<CenteredYAxisLabel value="Number of Portfolios" />}
                 />
-                <Tooltip wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }} cursor={{ fill: 'rgba(255,255,255,0.05)', stroke: 'rgba(255,255,255,0.08)', strokeWidth: 1 }} contentStyle={{ backgroundColor: 'rgba(8, 10, 20, 0.92)', border: '1px solid rgba(148,163,184,0.3)', borderRadius: '10px', padding: '8px 14px', color: '#f1f5f9', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }} itemStyle={{ color: '#cbd5e1' }} labelStyle={{ color: '#94a3b8', fontWeight: 600 }} />
-                <Bar dataKey="count" fill="#f87171" isAnimationActive={false} activeBar={{ fillOpacity: 1, filter: 'brightness(1.25)', stroke: 'rgba(255,255,255,0.25)', strokeWidth: 1.5 }} />
+                <Tooltip
+                  wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }}
+                  cursor={{
+                    fill: 'rgba(255,255,255,0.05)',
+                    stroke: 'rgba(255,255,255,0.08)',
+                    strokeWidth: 1,
+                  }}
+                  contentStyle={{
+                    backgroundColor: 'rgba(8, 10, 20, 0.92)',
+                    border: '1px solid rgba(148,163,184,0.3)',
+                    borderRadius: '10px',
+                    padding: '8px 14px',
+                    color: '#f1f5f9',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+                  }}
+                  itemStyle={{ color: '#cbd5e1' }}
+                  labelStyle={{ color: '#94a3b8', fontWeight: 600 }}
+                />
+                <Bar
+                  dataKey="count"
+                  fill="#f87171"
+                  isAnimationActive={false}
+                  activeBar={{
+                    fillOpacity: 1,
+                    filter: 'brightness(1.25)',
+                    stroke: 'rgba(255,255,255,0.25)',
+                    strokeWidth: 1.5,
+                  }}
+                />
               </BarChart>
             </ResponsiveContainer>
           </ChartFrame>
@@ -1139,7 +1213,24 @@ function App() {
                   width={64}
                   label={<CenteredYAxisLabel value="Value" />}
                 />
-                <Tooltip wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }} cursor={{ fill: 'rgba(255,255,255,0.05)', stroke: 'rgba(255,255,255,0.08)', strokeWidth: 1 }} contentStyle={{ backgroundColor: 'rgba(8, 10, 20, 0.92)', border: '1px solid rgba(148,163,184,0.3)', borderRadius: '10px', padding: '8px 14px', color: '#f1f5f9', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }} itemStyle={{ color: '#cbd5e1' }} labelStyle={{ color: '#94a3b8', fontWeight: 600 }} />
+                <Tooltip
+                  wrapperStyle={{ backgroundColor: 'transparent', outline: 'none' }}
+                  cursor={{
+                    fill: 'rgba(255,255,255,0.05)',
+                    stroke: 'rgba(255,255,255,0.08)',
+                    strokeWidth: 1,
+                  }}
+                  contentStyle={{
+                    backgroundColor: 'rgba(8, 10, 20, 0.92)',
+                    border: '1px solid rgba(148,163,184,0.3)',
+                    borderRadius: '10px',
+                    padding: '8px 14px',
+                    color: '#f1f5f9',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+                  }}
+                  itemStyle={{ color: '#cbd5e1' }}
+                  labelStyle={{ color: '#94a3b8', fontWeight: 600 }}
+                />
                 <Legend verticalAlign="top" height={32} />
                 <Bar
                   dataKey="expectedReturn"
@@ -1147,7 +1238,12 @@ function App() {
                   fill="#22c55e"
                   radius={[6, 6, 0, 0]}
                   isAnimationActive={false}
-                  activeBar={{ fillOpacity: 1, filter: 'brightness(1.25)', stroke: 'rgba(255,255,255,0.25)', strokeWidth: 1.5 }}
+                  activeBar={{
+                    fillOpacity: 1,
+                    filter: 'brightness(1.25)',
+                    stroke: 'rgba(255,255,255,0.25)',
+                    strokeWidth: 1.5,
+                  }}
                 />
                 <Bar
                   dataKey="riskStdDev"
@@ -1155,7 +1251,12 @@ function App() {
                   fill="#ef4444"
                   radius={[6, 6, 0, 0]}
                   isAnimationActive={false}
-                  activeBar={{ fillOpacity: 1, filter: 'brightness(1.25)', stroke: 'rgba(255,255,255,0.25)', strokeWidth: 1.5 }}
+                  activeBar={{
+                    fillOpacity: 1,
+                    filter: 'brightness(1.25)',
+                    stroke: 'rgba(255,255,255,0.25)',
+                    strokeWidth: 1.5,
+                  }}
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -1175,7 +1276,9 @@ function App() {
                 className="rounded-2xl border border-rose-500/12 bg-[#0c0507]/85 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.18)]"
               >
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold tracking-tight text-rose-50">{profile.name}</h3>
+                  <h3 className="text-lg font-semibold tracking-tight text-rose-50">
+                    {profile.name}
+                  </h3>
                   <span
                     className="h-3 w-3 rounded-full"
                     style={{ backgroundColor: profile.color }}
@@ -1190,9 +1293,7 @@ function App() {
                   </div>
                   <div className="rounded-xl bg-slate-900 p-3">
                     <dt className="text-slate-400">Risk</dt>
-                    <dd className="mt-1 text-base font-semibold text-amber-300">
-                      {profile.risk}%
-                    </dd>
+                    <dd className="mt-1 text-base font-semibold text-amber-300">{profile.risk}%</dd>
                   </div>
                   <div className="rounded-xl bg-slate-900 p-3">
                     <dt className="text-slate-400">Utility Score</dt>
@@ -1211,4 +1312,3 @@ function App() {
 }
 
 export default App
-
