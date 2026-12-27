@@ -33,6 +33,7 @@ export const sectorStyles = {
   },
 }
 
+// Optimal weights in percent, from IAI_Ipynb.ipynb, keyed by ticker so their order can't matter.
 export const profiles = {
   aggressive: {
     name: 'Aggressive',
@@ -43,7 +44,7 @@ export const profiles = {
     color: '#f97316',
     frontierReturn: 0.2588,
     frontierVariance: 0.0704,
-    allocation: [56.81, 21.58, 1.41, 12.05, 0.82, 7.33],
+    allocation: { AAPL: 56.81, MSFT: 0.82, JNJ: 1.41, JPM: 12.05, XOM: 7.33, AMZN: 21.58 },
   },
   balanced: {
     name: 'Balanced',
@@ -54,7 +55,7 @@ export const profiles = {
     color: '#22c55e',
     frontierReturn: 0.2573,
     frontierVariance: 0.0674,
-    allocation: [44.52, 10.12, 0.51, 4.37, 26.4, 14.07],
+    allocation: { AAPL: 44.52, MSFT: 26.4, JNJ: 0.51, JPM: 4.37, XOM: 14.07, AMZN: 10.12 },
   },
   conservative: {
     name: 'Conservative',
@@ -65,7 +66,7 @@ export const profiles = {
     color: '#60a5fa',
     frontierReturn: 0.2379,
     frontierVariance: 0.0582,
-    allocation: [39.88, 7.95, 6.75, 7.26, 18.99, 19.17],
+    allocation: { AAPL: 39.88, MSFT: 18.99, JNJ: 6.75, JPM: 7.26, XOM: 19.17, AMZN: 7.95 },
   },
 }
 

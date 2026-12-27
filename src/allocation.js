@@ -30,16 +30,24 @@ export function getCorrelationCellStyle(value) {
   }
 }
 
-function adjustAllocation(baseAllocation, mode) {
-  const intensity = mode - 1
-  const riskTilt = [0.6, 0.3, -1.2, 0.4, -0.5, 0.8]
+// Percentage points each stock drifts from its optimal weight per step of less frequent rebalancing.
+const REBALANCE_DRIFT = { AAPL: -0.6, MSFT: -0.3, JNJ: 1.2, JPM: -0.4, XOM: 0.5, AMZN: -0.8 }
 
-  const shifted = baseAllocation.map((weight, index) =>
-    clamp(weight - riskTilt[index] * intensity, 4, 35),
+/** Monthly rebalancing holds the optimal weights; slower rebalancing drifts away from them. */
+function adjustAllocation(optimalAllocation, mode) {
+  const drift = mode - 1
+  if (drift === 0) {
+    return optimalAllocation
+  }
+
+  const shifted = Object.entries(optimalAllocation).map(([ticker, weight]) => [
+    ticker,
+    Math.max(weight + REBALANCE_DRIFT[ticker] * drift, 0),
+  ])
+  const total = shifted.reduce((sum, [, weight]) => sum + weight, 0)
+  return Object.fromEntries(
+    shifted.map(([ticker, weight]) => [ticker, Number(((weight / total) * 100).toFixed(2))]),
   )
-
-  const total = shifted.reduce((sum, value) => sum + value, 0)
-  return shifted.map((value) => Number(((value / total) * 100).toFixed(2)))
 }
 
 function buildHistogram(values, binCount = 18) {

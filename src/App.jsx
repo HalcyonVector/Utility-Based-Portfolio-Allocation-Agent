@@ -48,9 +48,9 @@ function App() {
 
   const allocationData = useMemo(
     () =>
-      assets.map((asset, index) => ({
+      assets.map((asset) => ({
         ...asset,
-        weight: selectedProfile.allocation[index],
+        weight: selectedProfile.allocation[asset.ticker],
       })),
     [selectedProfile],
   )
