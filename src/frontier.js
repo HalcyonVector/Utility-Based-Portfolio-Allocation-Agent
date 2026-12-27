@@ -34,6 +34,43 @@ export function generateFrontierData() {
   return data
 }
 
+/** The chart's axis range: every plotted point plus a small margin. */
+export function computePlotBounds(frontierData, optimalPoints) {
+  const allPoints = [...frontierData, ...optimalPoints]
+  const xValues = allPoints.map((point) => point.variance)
+  const yValues = allPoints.map((point) => point.return)
+
+  const xMin = Math.min(...xValues)
+  const xMax = Math.max(...xValues)
+  const yMin = Math.min(...yValues)
+  const yMax = Math.max(...yValues)
+
+  const xPad = Math.max((xMax - xMin) * 0.06, 0.003)
+  const yPad = Math.max((yMax - yMin) * 0.06, 0.008)
+
+  return {
+    xMin: Number((xMin - xPad).toFixed(4)),
+    xMax: Number((xMax + xPad).toFixed(4)),
+    yMin: Number((yMin - yPad).toFixed(4)),
+    yMax: Number((yMax + yPad).toFixed(4)),
+  }
+}
+
+/** Evenly spaced ticks inside the range, on whole hundredths because the labels show two decimals. */
+export function generateTicks(min, max, count = 6) {
+  if (count < 2 || max <= min) {
+    return [min, max]
+  }
+
+  const step = Math.max(1, Math.round(((max - min) * 100) / (count - 1)))
+  const first = Math.ceil((min * 100) / step) * step
+  const ticks = []
+  for (let tick = first; tick <= max * 100; tick += step) {
+    ticks.push(tick / 100)
+  }
+  return ticks
+}
+
 export function pseudoNormal(seedBase) {
   let total = 0
   for (let i = 1; i <= 6; i += 1) {

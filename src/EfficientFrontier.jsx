@@ -1,14 +1,9 @@
 /** The efficient frontier plot and its section. */
 import { memo, useRef, useEffect } from 'react'
-import { clamp, generateFrontierData } from './frontier'
+import { clamp, computePlotBounds, generateFrontierData, generateTicks } from './frontier'
 import { ChartFrame, SectionHeading } from './chartParts'
 
 const FRONTIER_DATA = generateFrontierData()
-
-const FRONTIER_X_MIN = 0.035
-const FRONTIER_X_MAX = 0.09
-const FRONTIER_Y_MIN = 0.12
-const FRONTIER_Y_MAX = 0.27
 
 export const AXIS_TICK_STYLE = {
   fill: '#94a3b8',
@@ -43,16 +38,16 @@ const CanvasFrontierPlot = memo(function CanvasFrontierPlot({ optimalPoints }) {
       const width = rect.width
       const height = rect.height
       const pad = { left: 58, right: 24, top: 52, bottom: 44 }
-      const xTicks = [0.04, 0.05, 0.06, 0.07, 0.08, 0.09]
-      const yTicks = [0.12, 0.15, 0.18, 0.21, 0.24, 0.27]
+      const bounds = computePlotBounds(FRONTIER_DATA, optimalPoints)
+      const xTicks = generateTicks(bounds.xMin, bounds.xMax)
+      const yTicks = generateTicks(bounds.yMin, bounds.yMax)
 
       const plotWidth = width - pad.left - pad.right
       const plotHeight = height - pad.top - pad.bottom
 
-      const xToPx = (x) =>
-        pad.left + ((x - FRONTIER_X_MIN) / (FRONTIER_X_MAX - FRONTIER_X_MIN)) * plotWidth
+      const xToPx = (x) => pad.left + ((x - bounds.xMin) / (bounds.xMax - bounds.xMin)) * plotWidth
       const yToPx = (y) =>
-        pad.top + (1 - (y - FRONTIER_Y_MIN) / (FRONTIER_Y_MAX - FRONTIER_Y_MIN)) * plotHeight
+        pad.top + (1 - (y - bounds.yMin) / (bounds.yMax - bounds.yMin)) * plotHeight
 
       ctx.clearRect(0, 0, width, height)
 
@@ -121,8 +116,8 @@ const CanvasFrontierPlot = memo(function CanvasFrontierPlot({ optimalPoints }) {
       }
 
       const plottedOptimalPoints = optimalPoints.map((point) => {
-        const adjustedVariance = clamp(point.variance, FRONTIER_X_MIN, FRONTIER_X_MAX)
-        const adjustedReturn = clamp(point.return, FRONTIER_Y_MIN, FRONTIER_Y_MAX)
+        const adjustedVariance = clamp(point.variance, bounds.xMin, bounds.xMax)
+        const adjustedReturn = clamp(point.return, bounds.yMin, bounds.yMax)
 
         return {
           ...point,
