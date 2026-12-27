@@ -29,7 +29,7 @@ import {
   computeMonteCarloHistogram,
   getCorrelationCellStyle,
 } from './allocation'
-import { ChartFrame, ExportButton, MiniBars, SectionHeading } from './chartParts'
+import { ChartFrame, MiniBars, SectionHeading } from './chartParts'
 import { clamp } from './frontier'
 import { AllocationTooltip, CenteredYAxisLabel } from './allocationParts'
 import { AXIS_TICK_STYLE, EfficientFrontierSection } from './EfficientFrontier'
@@ -37,8 +37,6 @@ import { AXIS_TICK_STYLE, EfficientFrontierSection } from './EfficientFrontier'
 function App() {
   const [activeProfile, setActiveProfile] = useState('balanced')
   const [rebalanceMode, setRebalanceMode] = useState(1)
-  const [isExporting, setIsExporting] = useState(false)
-  const reportRef = useRef(null)
   const growthCacheRef = useRef({})
   const monteCarloCacheRef = useRef({})
 
@@ -91,73 +89,24 @@ function App() {
     return monteCarloCacheRef.current[cacheKey]
   }, [activeProfile, safeMode, selectedProfile])
 
-  async function downloadReport(format) {
-    if (!reportRef.current || isExporting) {
-      return
-    }
-
-    setIsExporting(true)
-
-    try {
-      const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
-        import('html2canvas'),
-        import('jspdf'),
-      ])
-
-      const canvas = await html2canvas(reportRef.current, {
-        backgroundColor: '#020617',
-        scale: 2,
-      })
-
-      const imageData = canvas.toDataURL('image/png')
-
-      if (format === 'png') {
-        const link = document.createElement('a')
-        link.href = imageData
-        link.download = 'utility-allocation-report.png'
-        link.click()
-      } else {
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'px' })
-        const width = pdf.internal.pageSize.getWidth()
-        const height = (canvas.height * width) / canvas.width
-        pdf.addImage(imageData, 'PNG', 0, 0, width, height)
-        pdf.save('utility-allocation-report.pdf')
-      }
-    } finally {
-      setIsExporting(false)
-    }
-  }
-
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(190,18,60,0.22),_transparent_34%),linear-gradient(180deg,_#1a0810_0%,_#0a0508_58%,_#050305_100%)] px-5 py-12 text-slate-100 sm:px-8 lg:px-14">
-      <div ref={reportRef} className="mx-auto flex w-full max-w-7xl flex-col gap-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-12">
         <section className="relative overflow-hidden rounded-3xl border border-rose-500/20 bg-[#14070d]/78 p-8 shadow-[0_0_0_1px_rgba(244,63,94,0.08)] backdrop-blur-sm sm:p-10">
           <div className="pointer-events-none absolute inset-0 opacity-70">
             <div className="absolute -right-16 top-0 h-56 w-56 rounded-full bg-rose-500/20 blur-3xl" />
             <div className="absolute left-0 top-0 h-full w-full bg-[radial-gradient(circle_at_1px_1px,rgba(244,63,94,0.14)_1px,transparent_0)] [background-size:18px_18px] opacity-35" />
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent" />
           </div>
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="relative max-w-3xl">
-              <p className="text-xs uppercase tracking-[0.32em] text-cyan-300">
-                The Rational Agents
-              </p>
-              <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl">
-                Utility-Based Portfolio Allocation Agent
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
-                An explainable allocation engine that chooses stock weights by maximizing expected
-                utility across investor risk profiles.
-              </p>
-            </div>
-            <div className="relative flex flex-wrap gap-2">
-              <ExportButton
-                label="Download PNG Report"
-                exporting={isExporting}
-                onClick={() => downloadReport('png')}
-                tone="primary"
-              />
-            </div>
+          <div className="relative max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.32em] text-cyan-300">The Rational Agents</p>
+            <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl">
+              Utility-Based Portfolio Allocation Agent
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
+              An explainable allocation engine that chooses stock weights by maximizing expected
+              utility across investor risk profiles.
+            </p>
           </div>
         </section>
 

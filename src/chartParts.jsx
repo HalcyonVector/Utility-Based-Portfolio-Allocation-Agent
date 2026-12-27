@@ -30,33 +30,6 @@ export function SectionHeading({ title, subtitle, accentClass = 'border-rose-400
   )
 }
 
-export function ExportButton({ label, exporting, onClick, tone = 'primary' }) {
-  const isPrimary = tone === 'primary'
-
-  return (
-    <button
-      onClick={onClick}
-      disabled={exporting}
-      className={
-        isPrimary
-          ? 'inline-flex items-center gap-2 rounded-full border border-rose-300/35 bg-gradient-to-r from-rose-500/25 via-orange-500/15 to-red-500/20 px-4 py-2 text-sm font-medium text-rose-50 shadow-[0_0_24px_rgba(244,63,94,0.18)] transition hover:border-rose-200/60 hover:from-rose-500/35 hover:to-red-500/30 disabled:cursor-not-allowed disabled:opacity-60'
-          : 'inline-flex items-center gap-2 rounded-full border border-rose-300/20 bg-[#1a0a10]/85 px-4 py-2 text-sm font-medium text-rose-50 shadow-[0_0_0_1px_rgba(244,63,94,0.08)] transition hover:border-rose-200/40 hover:bg-[#211016] disabled:cursor-not-allowed disabled:opacity-60'
-      }
-    >
-      <span
-        className={
-          exporting
-            ? 'h-3 w-3 animate-spin rounded-full border border-rose-100/30 border-t-rose-100'
-            : isPrimary
-              ? 'h-2.5 w-2.5 rounded-full bg-rose-200 shadow-[0_0_12px_rgba(251,113,133,0.5)]'
-              : 'h-2.5 w-2.5 rounded-full bg-orange-200 shadow-[0_0_12px_rgba(251,146,60,0.35)]'
-        }
-      />
-      <span>{exporting ? 'Exporting...' : label}</span>
-    </button>
-  )
-}
-
 export function MiniBars({ expectedReturn, risk, color }) {
   const returnWidth = clamp((expectedReturn / 40) * 100, 34, 100)
   const riskWidth = clamp((risk / 40) * 100, 34, 100)

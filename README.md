@@ -18,7 +18,6 @@ A React-based interactive dashboard for visualizing an AI-driven portfolio alloc
 - **Cumulative Growth Chart**: 24-month simulated portfolio growth trajectories across all three investor profiles
 - **Monte Carlo Return Distribution**: Histogram of 5,000 simulated annual returns for the selected active profile
 - **Profile Comparison Panel**: Side-by-side utility score, expected return, and risk metrics for all three profiles
-- **PDF Export**: One-click report export using jsPDF + html2canvas
 
 ### Dashboard Sections
 - **Hero Section**: Project title, tagline, MIT Manipal branding, and authors
@@ -47,7 +46,6 @@ A React-based interactive dashboard for visualizing an AI-driven portfolio alloc
 | **Frontend Framework** | React 19 + Vite 8 | Component-based SPA, HMR dev server |
 | **Charts** | Recharts 3 | PieChart, BarChart, ScatterChart, AreaChart, LineChart |
 | **Styling** | Tailwind CSS 3 | Utility-first dark theme |
-| **PDF Export** | jsPDF 4 + html2canvas 1 | Client-side report generation |
 | **Build Tool** | Vite 8 | Fast bundling with Rollup |
 | **Linting** | ESLint 9 | React hooks + refresh plugins |
 | **Language** | JavaScript (JSX) | No TypeScript required |
@@ -186,16 +184,6 @@ All data in the dashboard is derived from the research paper and hardcoded for t
 
 ---
 
-## PDF Export
-
-The dashboard includes a one-click PDF export button in the hero section:
-
-1. Click **"Export PDF"** in the top-right of the hero
-2. `html2canvas` captures the full dashboard as a canvas
-3. `jsPDF` encodes and downloads the report as `portfolio-report.pdf`
-
----
-
 ## Available Scripts
 
 | Script | Command | Description |
@@ -227,9 +215,6 @@ npm run dev -- --port 3000
 node --version  # Should be v18.x or higher
 ```
 
-### Issue: PDF export produces a blank file
-**Solution:** Wait for all charts to fully render before clicking Export, the `html2canvas` capture requires the DOM to be painted. Try scrolling through the dashboard once before exporting.
-
 ### Issue: `vite: command not found`
 **Solution:** Run `npm install` first to restore the local `node_modules`:
 ```bash
@@ -244,7 +229,6 @@ npm run dev
 - [ ] Live stock data integration via a financial API (e.g. Yahoo Finance, Alpha Vantage)
 - [ ] User-adjustable λ slider for continuous utility optimization
 - [ ] Real Monte Carlo engine running in a Web Worker
-- [ ] CSV/Excel export of portfolio weights and metrics
 - [ ] Dark/light theme toggle
 - [ ] Responsive mobile layout
 - [ ] Additional assets and multi-sector diversification
